@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>상담 신청 | 솜씨뷰티 · 솜씨도트</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:'QS';src:url(q-NotoSerifKR-Light.woff2) format('woff2');font-weight:300;font-display:block}
+@font-face{font-family:'QP';src:url(q-Pretendard-Light.woff2) format('woff2');font-weight:300;font-display:block}
+@font-face{font-family:'QP';src:url(q-Pretendard-SemiBold.woff2) format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:'NU';src:url(nunito800.woff2) format('woff2');font-weight:800;font-display:block}
+:root{--ink:#151212;--sub:#6e6764;--line:#ebe6e3;--rg:#94604e;--soft:#faf6f4;
+ --metal:linear-gradient(118deg,#7a4a3a 0%,#a8705c 22%,#d6a893 40%,#f0d2c3 48%,#c48d78 58%,#94604e 78%,#b07c68 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink)}
+body{font-family:'QP',sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;word-break:keep-all}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+header .logo{font-family:'NU',sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+header .x{font-size:12px;letter-spacing:.14em;color:var(--rg);text-decoration:none}
+.bar{height:1px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--metal);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:40px 22px 130px}
+.step{display:none}
+.step.on{display:block;animation:in .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.no{font-size:11px;letter-spacing:.16em;color:var(--rg);margin-bottom:14px}
+h1,h2{font-family:'QS',serif;font-weight:300;line-height:1.45;letter-spacing:-.02em}
+h1{font-size:31px}
+h2{font-size:25px;margin-bottom:10px}
+.sub{font-size:14.5px;line-height:1.7;color:var(--sub);margin-bottom:28px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #ecd9cf;border-radius:16px;padding:18px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.opt small{display:block;font-size:12.5px;color:#958b87;margin-top:4px}
+.opt::after{content:'';flex:none;width:18px;height:18px;border:1px solid #d6c3b9;border-radius:50%;transition:all .2s}
+.opt.sel{background:var(--soft);border-color:var(--rg)}
+.opt.sel::after{border-color:var(--rg);background:radial-gradient(circle,var(--rg) 0 4px,transparent 5px)}
+.multi .opt::after{border-radius:5px}
+.multi .opt.sel::after{background:var(--rg);box-shadow:inset 0 0 0 4px #fff}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk .opt{flex-direction:column;align-items:flex-start;padding:20px 18px 22px;border-radius:20px}
+.pk .opt::after{position:absolute;display:none}
+.pk .opt b{font-family:'QS',serif;font-weight:300;font-size:22px;margin-top:6px}
+.pk .opt em{font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--rg)}
+.pk .opt.dt.sel{background:#151212;border-color:#151212;color:#fff}
+.pk .opt.dt.sel em{color:#bbb}
+.field{display:block;margin-bottom:18px}
+.field span{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #ecd9cf;border-radius:14px;padding:15px 14px;outline:none;transition:border-color .2s}
+.field textarea{min-height:96px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus{border-color:var(--rg)}
+.photo{display:flex;align-items:center;gap:14px;border:1px dashed #d6c3b9;border-radius:16px;background:#fff;padding:18px;cursor:pointer;font-size:15px;margin-bottom:10px}
+.photo b{font-size:28px;font-weight:300;color:var(--rg);line-height:1}
+.photo input{display:none}
+.tip{background:var(--soft);border-radius:14px;padding:15px 16px;font-size:13.5px;line-height:1.7;color:#5e5652;margin-top:14px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.65;color:var(--sub);margin:8px 0 6px;cursor:pointer}
+.agree input{accent-color:var(--rg);width:18px;height:18px;margin-top:1px;flex:none}
+details{font-size:12.5px;line-height:1.7;color:#7a716d;margin:0 0 6px 28px}
+details summary{cursor:pointer;color:var(--rg);list-style:none}
+details p{margin-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 30%);padding:26px 22px calc(18px + env(safe-area-inset-bottom))}
+.nav .in{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;font:inherit;font-weight:600;font-size:16px;padding:17px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:opacity .2s}
+.btn:disabled{opacity:.25;cursor:default}
+.btn.ghost{flex:0 0 80px;background:transparent;color:var(--ink);font-weight:300}
+.intro .meta{display:flex;gap:22px;margin-top:30px;padding-top:22px;position:relative;font-size:13px;color:var(--sub)}
+.intro .meta:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--metal)}
+.intro .meta b{display:block;font-family:'QS',serif;font-weight:300;font-size:21px;color:var(--ink);margin-bottom:4px}
+.done{text-align:center;padding-top:30px}
+.done .mark{width:62px;height:62px;border:1px solid var(--rg);border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;color:var(--rg);font-size:24px}
+.done .k{display:inline-block;margin-top:26px;background:#FEE500;color:#191600;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px;font-size:15px}
+.note{font-size:11.5px;color:#aaa19d;text-align:center;margin-top:34px}
+:focus-visible{outline:2px solid var(--rg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./" aria-label="솜씨뷰티">somssi</a>
+  <a class="x" href="./">CLOSE</a>
+</header>
+<div class="bar"><i id="bar"></i></div>
+
+<main>
+  <section class="step intro on" data-s="intro">
+    <p class="no">CONSULTATION</p>
+    <h1>1:1 상담 신청</h1>
+    <p class="sub" style="margin-top:14px">몇 가지만 미리 알려 주시면<br>상담 때 더 정확하게 안내드릴 수 있어요.</p>
+    <div class="meta"><div><b>1분</b>소요 시간</div><div><b>4문항</b>질문 수</div><div><b>카톡</b>답변 방법</div></div>
+  </section>
+
+  <section class="step" data-s="kind" data-key="상담 시술">
+    <p class="no">QUESTION 01</p>
+    <h2>어떤 시술이 궁금하세요?</h2>
+    <p class="sub">하나만 골라 주세요.</p>
+    <div class="opts pk">
+      <button class="opt br" type="button" data-v="반영구"><em>SOMSSI BEAUTY</em><b>반영구</b><small>눈썹 · 입술 · 아이라인</small></button>
+      <button class="opt dt" type="button" data-v="두피문신"><em>SOMSSI DOT</em><b>두피문신</b><small>헤어라인 · 가르마 · 정수리</small></button>
+    </div>
+  </section>
+
+  <section class="step" data-s="exp" data-key="시술 경험">
+    <p class="no">QUESTION 02</p>
+    <h2 id="expq">전에 받아 보신 적 있어요?</h2>
+    <p class="sub" id="exps">다른 곳에서 받으신 것도 괜찮아요.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-v="처음이에요"><span>처음이에요</span></button>
+      <button class="opt" type="button" data-v="받은 적 있어요"><span>받은 적 있어요</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-s="trace" data-key="예전 반영구 흔적" data-only="반영구">
+    <p class="no">QUESTION 03</p>
+    <h2>예전 반영구 흔적이<br>남아 있는 곳이 있나요?</h2>
+    <p class="sub">여러 개 고르셔도 돼요.</p>
+    <div class="opts multi">
+      <button class="opt" type="button" data-v="눈썹"><span>눈썹</span></button>
+      <button class="opt" type="button" data-v="아이라인"><span>아이라인</span></button>
+      <button class="opt" type="button" data-v="입술"><span>입술</span></button>
+      <button class="opt" type="button" data-v="없어요" data-solo="1"><span>없어요</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-s="photo" data-key="사진" data-only="두피문신">
+    <p class="no">QUESTION 03</p>
+    <h2>고민 부위 사진을<br>올려 주세요</h2>
+    <p class="sub">너무 가깝지 않게,<br>위에서 한 장 · 뒤에서 한 장이면 좋아요.</p>
+    <label class="photo"><b>+</b><span id="p1n">위에서 찍은 사진</span><input type="file" accept="image/*" id="p1"></label>
+    <label class="photo"><b>+</b><span id="p2n">뒤에서 찍은 사진</span><input type="file" accept="image/*" id="p2"></label>
+    <p class="tip">정확한 금액은 방문하시면 실측해 드리고 있어요.<br>사진을 보고 대략적인 비용을 먼저 안내해 드려요.</p>
+  </section>
+
+  <section class="step" data-s="time" data-key="희망 시간">
+    <p class="no">QUESTION 04</p>
+    <h2>편하신 날짜 · 시간을<br>2~3개 알려 주세요</h2>
+    <p class="sub">AM 11:00 ~ PM 8:00</p>
+    <label class="field"><span>희망 날짜 · 시간</span><textarea id="tm" placeholder="예) 12월 20일 오후 2시 / 12월 22일 오전 11시"></textarea></label>
+  </section>
+
+  <section class="step" data-s="contact">
+    <p class="no">LAST</p>
+    <h2>연락받으실 정보를<br>알려 주세요</h2>
+    <p class="sub">확인 후 카카오톡이나 문자로 연락드려요.</p>
+    <label class="field"><span>이름</span><input id="nm" autocomplete="name" placeholder="홍길동"></label>
+    <label class="field"><span>연락처</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+    <label class="field"><span>더 남기실 말 (선택)</span><textarea id="memo" placeholder="궁금한 점을 편하게 적어 주세요"></textarea></label>
+    <label class="agree"><input type="checkbox" id="ag"><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+    <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 상담 답변, 사진(두피문신 상담 시)<br>이용 목적: 상담 안내 및 예약 연락<br>보관 기간: 상담 완료 후 3년간 보관 후 파기합니다.<br>동의를 거부하실 수 있으며, 거부 시 상담 신청이 제한됩니다.</p></details>
+  </section>
+
+  <section class="step done" data-s="done">
+    <div class="mark">✓</div>
+    <h2>상담 신청이 접수됐어요</h2>
+    <p class="sub">확인 후 빠르게 연락드릴게요.<br>급하시면 카카오톡으로 바로 말씀 주세요.</p>
+    <a class="k" id="kk" href="http://pf.kakao.com/_TxhxbxfK" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>
+    <p class="note">시안 · 신청 내용 저장과 알림은 연결 전이에요</p>
+  </section>
+</main>
+
+<div class="nav"><div class="in">
+  <button class="btn ghost" id="back" type="button">이전</button>
+  <button class="btn" id="next" type="button">시작하기</button>
+</div></div>
+
+<script>
+(()=>{
+  const all=[...document.querySelectorAll('.step')],bar=document.getElementById('bar'),
+        next=document.getElementById('next'),back=document.getElementById('back'),$=id=>document.getElementById(id);
+  let kind='',i=0;
+  const pre=new URLSearchParams(location.search).get('t');
+  const flow=()=>all.filter(s=>!s.dataset.only||s.dataset.only===kind);
+  const cur=()=>flow()[i];
+  function valid(){
+    const s=cur(),k=s.dataset.s;
+    if(s.querySelector('.opts'))return !!s.querySelector('.opt.sel');
+    if(k==='time')return $('tm').value.trim().length>1;
+    if(k==='contact')return $('nm').value.trim()&&$('ph').value.replace(/\D/g,'').length>=9&&$('ag').checked;
+    return true;
+  }
+  function render(){
+    const f=flow(),s=cur(),k=s.dataset.s,lastIdx=f.length-2;
+    all.forEach(x=>x.classList.toggle('on',x===s));
+    bar.style.width=Math.min(i/lastIdx,1)*100+'%';
+    back.style.display=(k==='intro'||k==='done')?'none':'';
+    document.querySelector('.nav').style.display=k==='done'?'none':'';
+    next.textContent=k==='intro'?'시작하기':k==='contact'?'상담 신청하기':(k==='photo'&&!$('p1').files.length&&!$('p2').files.length)?'건너뛰기':'다음';
+    next.disabled=!valid();
+    let n=0;f.forEach(x=>{const no=x.querySelector('.no');if(no&&/^QUESTION/.test(no.textContent)){n++;no.textContent='QUESTION 0'+n}});
+    if(k==='exp'){$('expq').textContent=kind==='두피문신'?'두피문신 받아 보신 적 있어요?':'반영구 받아 보신 적 있어요?'}
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll('.opts').forEach(g=>{
+    const multi=g.classList.contains('multi');
+    g.addEventListener('click',e=>{
+      const b=e.target.closest('.opt');if(!b)return;
+      if(multi){
+        if(b.dataset.solo){g.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b&&!b.classList.contains('sel')))}
+        else{g.querySelector('[data-solo]')?.classList.remove('sel');b.classList.toggle('sel')}
+      }else{g.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel')}
+      if(g.classList.contains('pk'))kind=b.dataset.v;
+      next.disabled=!valid();
+      if(!multi)setTimeout(()=>{if(valid()&&cur().contains(b))go(1)},280);
+    });
+  });
+  ['tm','nm','ph','memo'].forEach(id=>$(id).addEventListener('input',()=>next.disabled=!valid()));
+  $('ag').addEventListener('change',()=>next.disabled=!valid());
+  [['p1','위에서 찍은 사진'],['p2','뒤에서 찍은 사진']].forEach(([id,t])=>$(id).addEventListener('change',e=>{const f=e.target.files[0];$(id+'n').textContent=f?f.name:t;render()}));
+  function collect(){
+    const a={};
+    flow().forEach(s=>{const k=s.dataset.key;if(k&&s.querySelector('.opts'))a[k]=[...s.querySelectorAll('.opt.sel')].map(o=>o.dataset.v).join(', ')});
+    a['희망 시간']=$('tm').value.trim();a['이름']=$('nm').value.trim();a['연락처']=$('ph').value.trim();a['남긴 말']=$('memo').value.trim();
+    return a;
+  }
+  function go(d){
+    if(d>0&&!valid())return;
+    const k=cur().dataset.s;
+    if(d>0&&k==='contact'){
+      const a=collect();
+      // TODO: 메타 픽셀 Lead (페이스북 로그인 후 픽셀 만들면 연결)
+      if(window.fbq)fbq('track','Lead',{content_name:'상담 신청 퀴즈',content_category:a['상담 시술']||''});
+      // TODO: 신청 내용 저장·알림(bin8059@gmail.com, 사장님 구글 계정) 연결
+      $('kk').href=kind==='두피문신'?'http://pf.kakao.com/_cxkAxlb':'http://pf.kakao.com/_TxhxbxfK';
+      i=flow().length-1;render();return;
+    }
+    i=Math.max(0,Math.min(flow().length-2,i+d));render();
+  }
+  next.addEventListener('click',()=>go(1));
+  back.addEventListener('click',()=>go(-1));
+  if(pre==='brow'||pre==='dot'){kind=pre==='dot'?'두피문신':'반영구';document.querySelector('.pk .'+(pre==='dot'?'dt':'br')).classList.add('sel')}
+  render();
+})();
+</script>
+</body>
+</html>
