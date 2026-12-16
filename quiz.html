@@ -219,13 +219,23 @@ fbq('track','PageView');
     a['희망 시간']=$('tm').value.trim();a['이름']=$('nm').value.trim();a['연락처']=$('ph').value.trim();a['남긴 말']=$('memo').value.trim();
     return a;
   }
+  const EP='https://script.google.com/macros/s/AKfycbx_1XNZVZ9_KsizwBVmByB_qaPs6D82kSvke-NtxQaTHQqMeY94itY_LweZyUTfO7nX/exec';
+  function shrink(f){return new Promise(res=>{if(!f)return res(null);const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({type:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]})};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+  async function send(a){
+    try{
+      const ph=kind==='두피문신'?(await Promise.all(['p1','p2'].map(id=>shrink($(id).files[0])))).filter(Boolean):[];
+      const q=new URLSearchParams(location.search);
+      const ref=[q.get('utm_source'),q.get('utm_medium'),q.get('utm_campaign')].filter(Boolean).join(' / ')||document.referrer||'직접 방문';
+      fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:kind,answers:a,photos:ph,ref:ref})});
+    }catch(e){}
+  }
   function go(d){
     if(d>0&&!valid())return;
     const k=cur().dataset.s;
     if(d>0&&k==='contact'){
       const a=collect();
       if(window.fbq)fbq('track','Lead',{content_name:'상담 신청 퀴즈',content_category:a['상담 시술']||''});
-      // TODO: 신청 내용 저장·알림(bin8059@gmail.com, 사장님 구글 계정) 연결
+      send(a);
       $('kk').href=kind==='두피문신'?'http://pf.kakao.com/_cxkAxlb':'http://pf.kakao.com/_TxhxbxfK';
       i=flow().length-1;render();return;
     }
