@@ -73,6 +73,14 @@ details p{margin-top:6px}
 :focus-visible{outline:2px solid var(--rg);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1491737632388352');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1491737632388352&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <header>
@@ -216,7 +224,6 @@ details p{margin-top:6px}
     const k=cur().dataset.s;
     if(d>0&&k==='contact'){
       const a=collect();
-      // TODO: 메타 픽셀 Lead (페이스북 로그인 후 픽셀 만들면 연결)
       if(window.fbq)fbq('track','Lead',{content_name:'상담 신청 퀴즈',content_category:a['상담 시술']||''});
       // TODO: 신청 내용 저장·알림(bin8059@gmail.com, 사장님 구글 계정) 연결
       $('kk').href=kind==='두피문신'?'http://pf.kakao.com/_cxkAxlb':'http://pf.kakao.com/_TxhxbxfK';
